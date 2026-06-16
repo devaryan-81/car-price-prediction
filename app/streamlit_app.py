@@ -4,16 +4,15 @@ import requests
 st.set_page_config(page_title="Car Price Prediction", page_icon="🚗", layout="centered")
 
 API_URL = (
-    "https://car-prediction-lpfl.onrender.com/predict"
-    or "http://127.0.0.1:8000/predict"
-)  # change if your endpoint differs
+    "http://127.0.0.1:8000/predict"
+)  # change if endpoint differs
 
 st.title("🚗 Car Price Prediction")
 st.caption(
     "This UI sends data to your FastAPI backend and shows predicted selling price."
 )
 
-# --- Inputs (match your dataset columns exactly) ---
+
 car_name = st.text_input("Car_Name (e.g. swift, ritz, sx4)", value="swift")
 
 year = st.number_input("Year", min_value=1990, max_value=2026, value=2014, step=1)
@@ -30,7 +29,7 @@ seller_type = st.selectbox("Seller_Type", ["Dealer", "Individual"])
 
 transmission = st.selectbox("Transmission", ["Manual", "Automatic"])
 
-# Owner is numeric in your dataset (0,1,3). Map UI labels to int.
+
 owner_label = st.selectbox(
     "Owner", ["0 (First Owner)", "1 (Second Owner)", "3 (Third Owner)"]
 )

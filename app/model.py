@@ -27,12 +27,12 @@ def preprocess(payload: dict) -> pd.DataFrame:
     categorical_cols = ["Fuel_Type", "Seller_Type", "Transmission", "Owner", "Car_Name"]
     df_encoded = pd.get_dummies(df, columns=categorical_cols, drop_first=True)
 
-    # Align columns to training columns
+    # Aligning columns to training columns
     for col in _feature_columns:
         if col not in df_encoded.columns:
             df_encoded[col] = 0
 
-    # Remove extra cols (if any) and order correctly
+    # Removing extra cols 
     df_encoded = df_encoded[_feature_columns]
 
     return df_encoded
